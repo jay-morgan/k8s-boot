@@ -1,9 +1,12 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: synergychat-testram
+  namespace: default
   labels:
     app: synergychat-testram
-  name: synergychat-testram
+    component: test
+    version: v1
 spec:
   replicas: 1
   selector:
@@ -13,13 +16,20 @@ spec:
     metadata:
       labels:
         app: synergychat-testram
+        component: test
+        version: v1
     spec:
       containers:
-        - image: bootdotdev/synergychat-testram:latest
-          name: synergychat-testram
-          envFrom:
-            - configMapRef:
-                name: synergychat-testram-configmap
-          resources:
-            limits:
-              memory: 256Mi
+      - name: synergychat-testram
+        image: bootdotdev/synergychat-testram:latest
+        imagePullPolicy: Always
+        envFrom:
+        - configMapRef:
+            name: synergychat-testram-configmap
+        resources:
+          requests:
+            cpu: 10m
+            memory: 128Mi
+          limits:
+            cpu: 100m
+            memory: 256Mi
