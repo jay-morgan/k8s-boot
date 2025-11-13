@@ -1,0 +1,38 @@
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets and sensitive data
+*.key
+*.crt
+*.pem
+secrets/
+*.secret.yaml
+
+# Temporary files
+*.tmp
+*.log
+.temp/
+
+# Kustomize build output
+kustomize-build/
+
+# Helm charts
+charts/
+*.tgz
+
+# Backup files
+*.bak
+*.backup
+
+# Local testing
+local/
+scratch/

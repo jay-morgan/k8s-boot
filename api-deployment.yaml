@@ -2,8 +2,11 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: synergychat-api
+  namespace: default
   labels:
     app: synergychat-api
+    component: backend
+    version: v1
 spec:
   replicas: 1
   selector:
@@ -13,17 +16,46 @@ spec:
     metadata:
       labels:
         app: synergychat-api
+        component: backend
+        version: v1
     spec:
       volumes:
-        - name: synergychat-api-volume
-          persistentVolumeClaim:
-            claimName: synergychat-api-pvc
+      - name: synergychat-api-volume
+        persistentVolumeClaim:
+          claimName: synergychat-api-pvc
       containers:
-        - name: synergychat-api
-          image: bootdotdev/synergychat-api:latest
-          envFrom:
-            - configMapRef:
-                name: synergychat-api-configmap
-          volumeMounts:
-            - name: synergychat-api-volume
-              mountPath: /persist
+      - name: synergychat-api
+        image: bootdotdev/synergychat-api:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        envFrom:
+        - configMapRef:
+            name: synergychat-api-configmap
+        volumeMounts:
+        - name: synergychat-api-volume
+          mountPath: /persist
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3

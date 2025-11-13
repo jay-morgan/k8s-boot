@@ -3,11 +3,15 @@ kind: Service
 metadata:
   name: crawler-service
   namespace: crawler
+  labels:
+    app: synergychat-crawler
+    component: crawler
 spec:
   type: ClusterIP
   selector:
     app: synergychat-crawler
   ports:
-    - protocol: TCP
-      port: 80
-      targetPort: 8080
+  - name: http
+    protocol: TCP
+    port: 80
+    targetPort: 8080

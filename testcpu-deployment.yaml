@@ -1,10 +1,14 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: synergychat-testcpu
+  namespace: default
   labels:
     app: synergychat-testcpu
-  name: synergychat-testcpu
+    component: test
+    version: v1
 spec:
+  replicas: 1
   selector:
     matchLabels:
       app: synergychat-testcpu
@@ -12,10 +16,17 @@ spec:
     metadata:
       labels:
         app: synergychat-testcpu
+        component: test
+        version: v1
     spec:
       containers:
-        - image: bootdotdev/synergychat-testcpu:latest
-          name: synergychat-testcpu
-          resources:
-            limits:
-              cpu: 10m
+      - name: synergychat-testcpu
+        image: bootdotdev/synergychat-testcpu:latest
+        imagePullPolicy: Always
+        resources:
+          requests:
+            cpu: 5m
+            memory: 32Mi
+          limits:
+            cpu: 10m
+            memory: 64Mi
